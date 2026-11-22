@@ -14,6 +14,7 @@ Goal: one meeting page per project, with the agenda topics beside what changed s
 - [x] Standing links per project, tooltips that explain buttons and numbers, colours for status, age and the numbers
 - [x] Release 1.1.0, 2026-11-22 (`68ba3f3`, tag `v1.1.0`): tagged, never published
 - [x] Release 1.1.1, 2026-11-22 (`a6e8fba`, tag `v1.1.1`): everything of 1.1.0 plus the tooltips as short facts
+- [x] Release 1.1.2, 2026-11-22 (`285cccb`, tag `v1.1.2`): the Agenda tab no longer gives a 404 from pages that have an id of their own
 
 ## Next
 
