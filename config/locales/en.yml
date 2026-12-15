@@ -147,6 +147,7 @@ en:
       points: "%{points} points"
       stage_steps: "%{done}/%{total}"
       another_stage: Another stage
+      stages_unchanged: "%{count} unchanged"
       closed_tickets: Closed tickets
       no_closed_tickets: No tickets were closed in this period.
       no_version: No version

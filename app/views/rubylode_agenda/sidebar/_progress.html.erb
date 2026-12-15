@@ -35,5 +35,8 @@
         <% end %>
       </ul>
     <% end %>
+    <% if report.unchanged_stage_count.positive? %>
+      <p class="rubylode-agenda-stages-unchanged"><%= l("rubylode_agenda.sidebar.stages_unchanged", count: report.unchanged_stage_count) %></p>
+    <% end %>
   </section>
 <% end %>

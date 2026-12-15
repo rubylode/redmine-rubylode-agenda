@@ -148,6 +148,56 @@ class RubylodeAgendaSidebarPageTest < RubylodeAgendaSidebarTest
     end
   end
 
+  test "a second agenda lists only the stages that changed and counts the rest" do
+    moved = build_version("Moved")
+    still = build_version("Still")
+    first = create_agenda(held_on: Date.new(2026, 11, 14), period_start: Date.new(2026, 11, 7), period_end: Date.new(2026, 11, 14))
+    define_progress_stand_in(percent: 34, stages: [ProgressStandIn.stage(moved, done: 2, total: 6), ProgressStandIn.stage(still, done: 3, total: 3)])
+    travel_to(Time.utc(2026, 11, 14, 10)) { close_agenda(first) }
+    ProgressStandIn.stages = [ProgressStandIn.stage(moved, done: 4, total: 6), ProgressStandIn.stage(still, done: 3, total: 3)]
+    travel_to NOW do
+      get agenda_path
+      assert_select ".rubylode-agenda-stage-name", count: 1, text: "Moved"
+      assert_select ".rubylode-agenda-stages-unchanged", text: "1 unchanged"
+    end
+  end
+
+  test "the stages are listed last stage first" do
+    early = build_version("Early")
+    late = build_version("Late")
+    first = create_agenda(held_on: Date.new(2026, 11, 14), period_start: Date.new(2026, 11, 7), period_end: Date.new(2026, 11, 14))
+    define_progress_stand_in(percent: 34, stages: [ProgressStandIn.stage(early, done: 1, total: 6), ProgressStandIn.stage(late, done: 1, total: 6)])
+    travel_to(Time.utc(2026, 11, 14, 10)) { close_agenda(first) }
+    ProgressStandIn.stages = [ProgressStandIn.stage(early, done: 2, total: 6), ProgressStandIn.stage(late, done: 2, total: 6)]
+    travel_to NOW do
+      get agenda_path
+      assert_equal %w[Late Early], css_select(".rubylode-agenda-stage-name").map { |name| name.text.strip }
+    end
+  end
+
+  test "a second agenda with no stage changed lists none and says so" do
+    still = build_version("Still")
+    first = create_agenda(held_on: Date.new(2026, 11, 14), period_start: Date.new(2026, 11, 7), period_end: Date.new(2026, 11, 14))
+    define_progress_stand_in(percent: 34, stages: [ProgressStandIn.stage(still, done: 2, total: 6)])
+    travel_to(Time.utc(2026, 11, 14, 10)) { close_agenda(first) }
+    travel_to NOW do
+      get agenda_path
+      assert_select ".rubylode-agenda-stage", count: 0
+      assert_select ".rubylode-agenda-stages-unchanged", text: "1 unchanged"
+    end
+  end
+
+  test "the first agenda leaves out a finished stage and counts it" do
+    travel_to NOW do
+      open_stage = build_version("Open")
+      finished = build_version("Finished")
+      define_progress_stand_in(percent: 34, stages: [ProgressStandIn.stage(open_stage, done: 2, total: 6), ProgressStandIn.stage(finished, done: 5, total: 5)])
+      get agenda_path
+      assert_select ".rubylode-agenda-stage-name", count: 1, text: "Open"
+      assert_select ".rubylode-agenda-stages-unchanged", text: "1 unchanged"
+    end
+  end
+
   test "a drop in progress shows a negative change" do
     first = create_agenda(held_on: Date.new(2026, 11, 14), period_start: Date.new(2026, 11, 7), period_end: Date.new(2026, 11, 14))
     define_progress_stand_in(percent: 60)

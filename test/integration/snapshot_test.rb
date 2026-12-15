@@ -48,8 +48,8 @@ class RubylodeAgendaSnapshotTest < RubylodeAgendaSidebarTest
                                                    ProgressStandIn.stage(hidden_version, done: 1, total: 3)])
     close_agenda(@agenda)
     get agendas_path("/#{@agenda.id}")
-    assert_equal %w[Alpha Another\ stage], css_select(".rubylode-agenda-stage-name").map { |name| name.text.strip }
-    assert_equal %w[4/8 1/3], css_select(".rubylode-agenda-stage-after").map { |steps| steps.text.strip }
+    assert_equal ["Another stage", "Alpha"], css_select(".rubylode-agenda-stage-name").map { |name| name.text.strip }
+    assert_equal %w[1/3 4/8], css_select(".rubylode-agenda-stage-after").map { |steps| steps.text.strip }
     assert_not_includes response.body, "Secret launch"
   end
 

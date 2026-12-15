@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- The stage list in "Since the last meeting" shows only the stages that moved since the previous meeting, last stage first, and says how many are unchanged. Before the first meeting is closed there is nothing to compare with, so it lists the stages that are still open. A project with years of finished stages no longer fills the side panel.
+- No migration.
+
 ## [1.1.2] - 2026-11-22
 
 ### Fixed
